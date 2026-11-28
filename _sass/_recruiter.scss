@@ -297,3 +297,100 @@ h6,
     text-align: left;
   }
 }
+
+/* Blog: latest posts on the landing page, and posts mirrored from LinkedIn */
+
+.latest-posts {
+  margin: 2rem 0 2.5rem;
+}
+
+.latest-posts__heading {
+  margin-top: 0;
+}
+
+.latest-posts__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--recruiter-border);
+}
+
+.latest-posts__item {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--recruiter-border);
+}
+
+.latest-posts__title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--recruiter-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:hover,
+  &:focus {
+    color: var(--recruiter-accent);
+    text-decoration: underline;
+  }
+}
+
+.latest-posts__date {
+  color: var(--recruiter-accent);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.latest-posts__excerpt {
+  color: var(--recruiter-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.latest-posts__more {
+  margin: 0.9rem 0 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+}
+
+.blog-intro {
+  color: var(--recruiter-muted);
+}
+
+.archive__item-title,
+.archive__item-excerpt,
+.page__title {
+  overflow-wrap: anywhere;
+}
+
+.linkedin-post {
+  overflow-wrap: anywhere;
+}
+
+.linkedin-post__image {
+  display: block;
+  margin: 1.5rem 0;
+
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: 640px;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    border: 1px solid var(--recruiter-border);
+    border-radius: 6px;
+  }
+}
+
+.linkedin-post__origin {
+  margin-top: 2rem;
+  color: var(--recruiter-muted);
+}

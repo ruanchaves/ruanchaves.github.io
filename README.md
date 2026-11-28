@@ -17,6 +17,7 @@ The current version is structured as a recruiter-focused funnel for senior AI ro
 - Curated public content lives in `_data/candidate.yml` and the page files under `_pages/`.
 - Public downloads stay in `files/`.
 - Raw exports and working source material live under `sources/`.
+- Blog posts live in `_posts/`. Posts written on LinkedIn are mirrored there by `_tools/linkedin_mirror.py` (`python3 _tools/linkedin_mirror.py add --url <LinkedIn post URL>`); `_data/linkedin_mirror.json` is the ledger of what was mirrored or left out, so nothing is mirrored twice. The five latest posts show on the landing page (`_includes/latest-posts.html`) and all of them at `/blog/`.
 
 See [sources/README.md](sources/README.md) for the refresh workflow.
 

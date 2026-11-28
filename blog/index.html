@@ -1,12 +1,19 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="refresh" content="0; url=/">
-    <link rel="canonical" href="/">
-    <title>Redirecting...</title>
-  </head>
-  <body>
-    <p>Redirecting to <a href="/">the homepage</a>.</p>
-  </body>
-</html>
+---
+layout: archive
+title: "Blog"
+permalink: /blog/
+author_profile: true
+excerpt: "Posts on LLM systems, evaluation, NLP research and open source."
+---
+
+{% include base_path %}
+<p class="blog-intro">Posts on LLM systems, evaluation, NLP research and open source. Most of them first appeared on <a href="https://www.linkedin.com/in/ruanchaves/">LinkedIn</a> or <a href="https://medium.com/@ruanchaves">Medium</a>.</p>
+{% capture written_year %}'None'{% endcapture %}
+{% for post in site.posts %}
+  {% capture year %}{{ post.date | date: '%Y' }}{% endcapture %}
+  {% if year != written_year %}
+    <h2 id="{{ year | slugify }}" class="archive__subtitle">{{ year }}</h2>
+    {% capture written_year %}{{ year }}{% endcapture %}
+  {% endif %}
+  {% include archive-single.html %}
+{% endfor %}

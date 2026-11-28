@@ -1,0 +1,14 @@
+{%- assign latest_limit = include.limit | default: 5 -%}
+<section class="latest-posts" aria-labelledby="latest-posts-title">
+<h2 id="latest-posts-title" class="latest-posts__heading">Latest posts</h2>
+<ul class="latest-posts__list">
+{%- for post in site.posts limit: latest_limit %}
+<li class="latest-posts__item">
+<a class="latest-posts__title" href="{{ post.url | relative_url }}">{{ post.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a>
+<time class="latest-posts__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+<span class="latest-posts__excerpt">{{ post.excerpt | markdownify | strip_html | strip | truncate: 220 }}</span>
+</li>
+{%- endfor %}
+</ul>
+<p class="latest-posts__more"><a href="{{ '/blog/' | relative_url }}">All posts on the blog &rarr;</a></p>
+</section>
