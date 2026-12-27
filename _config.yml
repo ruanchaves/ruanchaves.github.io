@@ -149,6 +149,9 @@ exclude:
   - package.json
   - tmp
   - vendor
+  - sources
+  - Gemfile.local
+  - Gemfile.local.lock
 keep_files:
   - .git
   - .svn

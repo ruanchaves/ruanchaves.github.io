@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title }}">
+  <link rel="preload" href="{{ '/assets/fonts/manrope-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/portfolio.js' | relative_url }}"></script>
+</head>
+<body id="top">
+{% assign contact = site.data.candidate.contact %}
+{% assign resume = site.data.candidate.resume.pdf_url | relative_url %}
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="m0 9 16-8 16 8-16 8zM0 14l16 8 16-8v5l-16 8-16-8z"/><path d="m0 23 16 8 16-8" stroke="currentColor" stroke-width="2" fill="none"/></svg>Ruan Chaves</a>
+    <a href="#work">Work</a><a href="#projects">Projects</a><a href="#writing">Writing</a>
+    <a href="#contact" class="talk">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="intro">
+    <div class="pitch">
+      <div class="mono eyebrow">Senior AI Engineer</div>
+      <h1 id="intro">I build AI<br>products<br><em>end to end.</em></h1>
+      <p>I own the full stack, from React to cloud deployment. At Qive, I cut indexing from 12+ hours to minutes. In a C6 Bank pilot, my sales agent matched human conversion rates at one-sixth the acquisition cost.</p>
+      <div class="buttons">
+        <a class="btn solid" href="#work">See my work <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="{{ resume }}">Résumé <span class="mono">PDF ↗</span></a>
+      </div>
+    </div>
+    {% include portfolio-stack.html %}
+  </section>
+  <div class="proof">
+    <div class="wrap">
+      <a href="#xseed"><span class="mono">Xseed Solutions ↘</span><strong>3</strong> AI pilots delivered</a>
+      <a href="#c6"><span class="mono">C6 Bank ↘</span><strong>⅙</strong> the acquisition cost</a>
+      <a href="#qive"><span class="mono">Qive ↘</span><strong>99%+</strong> less indexing time</a>
+    </div>
+  </div>
+
+  <section class="wrap block" id="work">
+    <h2><span class="mono">01 / Work</span>Selected work</h2>
+    <article class="case" id="xseed">
+      <div class="story">
+        <div class="mono">Xseed Solutions &nbsp; / &nbsp; US &amp; Canada</div>
+        <h3>From document scans to reviewer feedback</h3>
+        <p>Reviewers used to send corrections to developers. I built three React interfaces where they could check extracted data and submit fixes themselves. My backend turned <b>40+ corrections</b> into prompt updates.</p>
+        <p>I owned the full stack across all three pilots. That included the TypeScript frontends, AI APIs, evaluation benchmarks and deployment on Azure virtual machines.</p>
+        <details><summary>How I evaluated the system</summary><p>I benchmarked document extraction field by field. The planned OCR approach fell short, so I steered the pilot toward Azure AI Foundry alternatives that reached at least 90% field-level accuracy. I trained two engineers to continue deployment and development in restricted client environments.</p></details>
+      </div>
+      <figure class="demo review">
+        <div class="mono">Document review &nbsp; / &nbsp; Sample data</div>
+        <div class="paper">
+          <div class="row"><b>Invoice #0248</b><span class="barcode"></span></div>
+          <div class="row"><span>Document total</span><b>$1,240.00</b></div>
+          <div class="row"><span>Extracted total</span><strong id="amount">$124.00</strong></div>
+        </div>
+        <button type="button" id="correct" class="btn" hidden>Apply correction ↗</button>
+        <figcaption aria-live="polite">The reviewer checks the AI’s output against the source.</figcaption>
+      </figure>
+    </article>
+
+    <article class="case" id="c6">
+      <div class="story">
+        <div class="mono">C6 Bank &nbsp; / &nbsp; Banking</div>
+        <h3>Card upgrades at one-sixth the cost</h3>
+        <p>Could an AI agent sell card upgrades as effectively as a person? I used bank data to identify promising leads and built the agent that handled the sales conversation.</p>
+        <p>In a production pilot with <b>3,000+ users</b>, the agent matched human conversion rates while cutting acquisition cost to one-sixth of the human baseline.</p>
+        <details><summary>How I built the agent</summary><p>I used BigQuery ML time-series models to select leads, then built the conversation flow with LangChain and LangGraph. I worked with sales and marketing on the flow and used conversation logs to refine the agent’s responses.</p></details>
+      </div>
+      <figure class="demo cost">
+        <div class="mono">Cost per acquisition &nbsp; / &nbsp; Relative units</div>
+        <div class="bars">
+          <div class="row">Human operators <b>6 units</b></div>
+          <div class="bar" aria-hidden="true"></div>
+          <div class="row">AI agent <b>1 unit</b></div>
+          <div class="bar short" aria-hidden="true"></div>
+        </div>
+        <figcaption>Same conversion rate across both groups in the pilot.</figcaption>
+      </figure>
+    </article>
+
+    <article class="case" id="qive">
+      <div class="story">
+        <div class="mono">Qive &nbsp; / &nbsp; Invoice software</div>
+        <h3>From 12+ hours to minutes</h3>
+        <p>Finding duplicate products across invoices meant indexing a huge catalog. I analyzed invoice data in BigQuery and found a way to group products so the system could search a smaller set of candidates.</p>
+        <p>Partitioning the search brought indexing time down to a few minutes while maintaining <b>90%+ retrieval recall</b> in the proof of concept.</p>
+        <details><summary>How I checked the trade-off</summary><p>I worked with the CTO to turn the product requirements into evaluation benchmarks. We measured how often the Weaviate search still returned relevant matches after partitioning, alongside the time needed to build the index.</p></details>
+      </div>
+      <figure class="demo partitions">
+        <div class="mono">Search scope &nbsp; / &nbsp; Illustration</div>
+        <div class="matrix" aria-hidden="true">{% for group in (1..8) %}<i></i>{% endfor %}</div>
+        <div class="switch" hidden role="group" aria-label="Compare search scopes">
+          <button type="button" aria-pressed="false">Full catalog</button>
+          <button type="button" aria-pressed="true">Partitioned</button>
+        </div>
+        <figcaption aria-live="polite">Search only the relevant group. Indexing took minutes.</figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <section id="projects" class="dark block">
+    <div class="wrap">
+      <h2><span class="mono">02 / Projects</span>Open source</h2>
+      <div class="projects">
+        <article>
+          <div class="mono">01 &nbsp; / &nbsp; Word segmentation</div>
+          <h3>Hashformers</h3>
+          <p>Where does one word end and the next begin? I built a Transformer library to split hashtags into words across languages.</p>
+          <div class="example">
+            <span class="mono">Example splits</span>
+            <p id="hashtag">#naturallanguageprocessing</p>
+            <div id="tokens" aria-live="polite"><span>natural</span><span>language</span><span>processing</span></div>
+            <button id="next" type="button" hidden>Next example →</button>
+          </div>
+          <a href="{{ contact.github }}/hashformers">Explore Hashformers on GitHub ↗</a>
+        </article>
+        <article>
+          <div class="mono">02 &nbsp; / &nbsp; Language model evaluation</div>
+          <h3>Napolab</h3>
+          <p>How well do language models understand Portuguese? I released seven public datasets to help researchers compare their answers.</p>
+          <div class="example">
+            <span class="mono">Illustrative question · Portuguese</span>
+            <p lang="pt-BR">“O voo foi adiado.”<br>“O voo foi cancelado.”</p>
+            <details><summary>Do these mean the same thing?</summary><p>No. The first flight was postponed. The second was canceled. Nearly identical wording can hide a meaningful difference.</p></details>
+          </div>
+          <a href="{{ contact.github }}/napolab">Explore Napolab on GitHub ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="writing" class="wrap block">
+    <h2><span class="mono">03 / Writing</span>Research &amp; writing</h2>
+    <div class="reading">
+      <p>My master’s research focused on evaluating Portuguese language models. I write about the details that change what a benchmark actually tells us.</p>
+      <div><a href="{{ '/blog/' | relative_url }}">All posts ↗</a> <a href="{{ contact.scholar | escape }}">Google Scholar ↗</a></div>
+    </div>
+    <a class="essay" href="{{ '/blog/on-christmas-day-2019-i-added-14-lines-to-an-evaluation-script-and-a/' | relative_url }}"><span class="mono">Nov 2026</span>How a model’s score went from 0.52 to 0.59 without retraining</a>
+    <a class="essay" href="{{ '/blog/the-hidden-truth-about-llm-performance-why-your-benchmark-results-might-be-misleading/' | relative_url }}"><span class="mono">Jul 2025</span>Why your benchmark results might be misleading</a>
+    <a class="essay" href="https://www.um.edu.mt/library/oar/handle/123456789/120557"><span class="mono">MSc thesis</span>Lessons learned from the evaluation of Portuguese language models</a>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <div class="mono">04 / Contact &nbsp; · &nbsp; Brazil / US Eastern hours</div>
+        <h2>Let’s talk.</h2>
+        <p>Hiring a senior AI engineer? Tell me what you’re building and where you need help. Let’s set up a 20-minute introduction.</p>
+        <div class="buttons">
+          <a class="btn solid" href="mailto:{{ contact.email }}?subject=20-minute%20introduction&amp;body=Hi%20Ruan%2C%0A%0AI%27d%20like%20to%20set%20up%20a%2020-minute%20call%20about%20">Request a call ↗</a>
+          <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+        </div>
+      </div>
+      <img src="{{ '/images/profile.jpg' | relative_url }}" loading="lazy" width="572" height="572" alt="Ruan Chaves">
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <b>Ruan Chaves Rodrigues</b><a href="{{ contact.linkedin }}">LinkedIn ↗</a><a href="{{ contact.github }}">GitHub ↗</a><a href="{{ resume }}">Résumé ↗</a><a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

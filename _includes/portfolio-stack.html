@@ -1,0 +1,87 @@
+<figure class="stack" data-layer="all">
+  <div class="figure-top mono"><span>Fig. 01 &nbsp; / &nbsp; Document AI</span>
+    <button type="button" class="motion" hidden aria-label="Pause animation" aria-pressed="false">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12m8-12v12" stroke="currentColor" stroke-width="3"/></svg>
+    </button>
+  </div>
+  <svg class="exploded" viewBox="0 0 620 550" role="img" aria-labelledby="diagram-title">
+    <title id="diagram-title">Exploded diagram of a document review interface above an AI processor and a cloud server</title>
+    <defs>
+      <pattern id="vents" width="6" height="8" patternUnits="userSpaceOnUse"><path d="M2 0v8" stroke="#201f1b" stroke-width="3"/></pattern>
+      <pattern id="shade" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15"/></pattern>
+      <pattern id="pins" width="9" height="10" patternUnits="userSpaceOnUse"><rect x="1" width="5" height="9" fill="#fff9e9"/></pattern>
+      <g id="surface" stroke="#1e201c" stroke-width="2.3" stroke-linejoin="round">
+        <path d="M70 0 310 115 550 0v12L310 127 70 12Z" fill="#1e201c"/>
+        <path d="M70 0 310 -115 550 0 310 115Z"/>
+      </g>
+      <g id="tracks" stroke="#ff643b" stroke-width="2" fill="none">
+        <path d="M-36 -45v-26l-29-29h-38M-22 -45v-35l-26-26v-14M-8 -45v-78M6 -45v-48l20-20M20 -45v-20l34-34v-22M34 -45v-10l32-32h36"/>
+        <g fill="#ff643b"><circle cx="-103" cy="-100" r="4"/><circle cx="-8" cy="-123" r="4"/><circle cx="26" cy="-113" r="4"/><circle cx="102" cy="-87" r="4"/></g>
+        <rect x="-40" y="-55" width="80" height="10" fill="url(#pins)" stroke="none"/>
+      </g>
+      <g id="screws" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="94" r="4"/><circle cx="526" r="4"/><circle cx="310" cy="-102" r="4"/><circle cx="310" cy="102" r="4"/>
+      </g>
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="5 6" opacity=".7">
+      <path d="M70 67v358m480-358v358M310 12v140m0 229v145"/>
+      <path d="M18 131 310 271 602 131M18 405 310 265 602 405"/>
+    </g>
+    <path fill="url(#shade)" opacity=".67" d="m70 421 240-115 240 115-240 115Z"/>
+    <g class="tier cloud">
+      <g transform="translate(0 372)">
+        <path d="M70 0v32l240 115 240-115V0" stroke="#1e201c" stroke-width="2" fill="#fff8e9"/>
+        <path d="M310 115v32l240-115V0" fill="currentColor"/>
+        <g transform="matrix(1 .479 0 1 70 0)">
+          <rect x="14" y="14" width="143" height="13" fill="url(#vents)"/>
+          <circle cx="198" cy="21" r="5"/><circle cx="216" cy="21" r="5" fill="#ff552b"/>
+        </g>
+        <g transform="matrix(1 -.479 0 1 310 115)" fill="#fff8e9">
+          <rect x="15" y="15" width="26" height="8"/><rect x="48" y="15" width="26" height="8"/>
+          <path d="M135 20h85" stroke="#ff643b" stroke-width="4" stroke-dasharray="6 3"/>
+        </g>
+        <use href="#surface" fill="#fff8ea"/><use href="#screws"/>
+        <path d="m124 0 186 89 186-89-186-89Z" fill="url(#shade)"/>
+      </g>
+    </g>
+    <g class="tier engine">
+      <g transform="translate(0 257)">
+        <use href="#surface" fill="#23231f"/><use href="#screws" color="#fff8ea"/>
+        <path d="M72 7 310 121 548 7" fill="none" stroke="#ff643b" stroke-width="2"/>
+        <g transform="matrix(.86 .412 -.86 .412 310 0)">
+          <use href="#tracks"/><use href="#tracks" transform="rotate(90)"/><use href="#tracks" transform="rotate(180)"/><use href="#tracks" transform="rotate(270)"/>
+          <rect x="-45" y="-45" width="90" height="90" fill="#f7f4e9"/>
+          <rect x="-39" y="-39" width="78" height="78" fill="#ff602d"/>
+          <path d="M-25 0h50M0 -25v50M-18-18l36 36m0-36-36 36" stroke="currentColor" stroke-width="8"/>
+        </g>
+      </g>
+    </g>
+    <g class="tier front">
+      <g transform="translate(0 138)">
+        <use href="#surface" fill="#fffaf0"/>
+        <g transform="matrix(.88 .4217 -.88 .4217 310 -115)">
+          <path d="M1 35h270" stroke="currentColor" stroke-width="2"/>
+          <circle cx="18" cy="18" r="5" fill="#ff552b"/><circle cx="34" cy="18" r="5"/><circle cx="50" cy="18" r="5"/>
+          <rect x="166" y="13" width="85" height="9" rx="4"/>
+          <rect x="18" y="52" width="111" height="201" fill="#e3dfd2"/>
+          <path d="M31 69h61l23 23v143H31Z" fill="#fffaf0" stroke="currentColor" stroke-width="2"/>
+          <path d="M92 69v23h23M42 124h58m-58 12h40m-40 12h62m-62 12h30" fill="none" stroke="currentColor" stroke-width="3"/>
+          <rect x="42" y="92" width="32" height="17"/>
+          <rect x="39" y="185" width="67" height="25" fill="#ff6638"/><path d="M48 198h49" stroke="currentColor" stroke-width="6" stroke-dasharray="3 2"/>
+          <rect x="147" y="57" width="86" height="13"/>
+          <path d="M148 87h100m-100 10h71m-71 22h58m-58 28h98m-98 11h80" stroke="currentColor" stroke-width="4"/>
+          <path d="M150 183h99v27h-99Z" fill="#ff6638" stroke="currentColor" stroke-width="2"/>
+          <path d="m158 195 6 6 10-12m7 7h57" fill="none" stroke="currentColor" stroke-width="4"/>
+          <rect x="189" y="227" width="62" height="24"/>
+          <path class="scan" d="M13 170h121" stroke="#ff4f20" stroke-width="4"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+  <div class="layers" hidden role="group" aria-label="Explore the stack">
+    <button type="button" data-tier="front" aria-pressed="false">01 Interface</button>
+    <button type="button" data-tier="engine" aria-pressed="false">02 AI service</button>
+    <button type="button" data-tier="cloud" aria-pressed="false">03 Cloud</button>
+  </div>
+  <figcaption aria-live="polite">Explore the layers of a document review system.</figcaption>
+</figure>
