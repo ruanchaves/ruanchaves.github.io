@@ -1,6 +1,6 @@
 hero:
-  eyebrow: "Senior AI Engineer"
-  title: "Senior AI Engineer for GenAI products, retrieval systems, and applied NLP."
+  eyebrow: "Senior Software Engineer, AI/ML"
+  title: "Senior Software Engineer, AI/ML"
   summary: "I build production AI systems that improve cost, quality, and throughput across banking, startups, and open-source software."
   primary_cta:
     label: "Resume"
@@ -219,7 +219,7 @@ contact:
   scholar: "https://scholar.google.com/citations?user=3JDK8KEAAAAJ&hl=en"
 resume:
   pdf_url: "/files/Ruan-Chaves-Resume.pdf"
-  summary: "Senior AI Engineer specializing in GenAI, retrieval, evaluation, and applied NLP. Strong fit for teams that need someone who can design systems, ship them, and defend technical decisions with evidence."
+  summary: "Senior Software Engineer, AI/ML. I build and evaluate AI products across the stack, from user interfaces and retrieval systems to cloud infrastructure."
   education:
     - "M.Sc. Human Language Science and Technology, University of Malta"
     - "M.Sc. Language and Communication Technologies, Universidad del Pais Vasco"

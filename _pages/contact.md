@@ -9,7 +9,7 @@ excerpt: "Best ways to reach me for roles, consulting, or collaboration."
 
 <section class="post-feature">
   <h2>Let's talk</h2>
-  <p>I'm open to senior and staff AI engineer roles, with a preference for remote positions. I'm comfortable working across U.S., European, and Latin American time zones and have done so throughout my career.</p>
+  <p>I'm open to senior and staff software engineering roles in AI/ML, with a preference for remote positions. I've worked across U.S., European, and Latin American time zones.</p>
   <p>I'm a strong fit for teams building production GenAI, RAG, or applied NLP systems — especially where evaluation rigor and shipping discipline matter.</p>
   <p><a class="btn btn--primary" href="mailto:{{ candidate.contact.email }}">{{ candidate.contact.email }}</a></p>
 </section>
