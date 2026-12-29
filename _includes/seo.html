@@ -67,6 +67,9 @@
 
 {% if page.header.image %}
   <meta name="twitter:image" content="{% if page.header.image contains "://" %}{{ page.header.image }}{% else %}{{ page.header.image | prepend: "/images/" | prepend: base_path }}{% endif %}">
+  {% if page.header.image_alt %}
+    <meta name="twitter:image:alt" content="{{ page.header.image_alt | escape }}">
+  {% endif %}
 {% elsif site.og_image %}
   <meta name="twitter:image" content="{{ site.og_image | prepend: "/images/" | prepend: base_path }}">
 {% endif %}
@@ -90,13 +93,25 @@
 
 {% if page.header.image %}
   <meta property="og:image" content="{% if page.header.image contains "://" %}{{ page.header.image }}{% else %}{{ page.header.image | prepend: "/images/" | prepend: base_path }}{% endif %}">
+  {% if page.header.image_type %}
+    <meta property="og:image:type" content="{{ page.header.image_type }}">
+  {% endif %}
+  {% if page.header.image_width and page.header.image_height %}
+    <meta property="og:image:width" content="{{ page.header.image_width }}">
+    <meta property="og:image:height" content="{{ page.header.image_height }}">
+  {% endif %}
+  {% if page.header.image_alt %}
+    <meta property="og:image:alt" content="{{ page.header.image_alt | escape }}">
+  {% endif %}
 {% elsif page.header.overlay_image %}
   <meta property="og:image" content="{% if page.header.overlay_image contains "://" %}{{ page.header.overlay_image }}{% else %}{{ page.header.overlay_image | prepend: "/images/" | prepend: base_path }}{% endif %}">
 {% elsif site.og_image %}
   <meta property="og:image" content="{{ site.og_image | prepend: "/images/" | prepend: base_path }}">
 {% endif %}
 
-{% if page.date %}
+{% if page.url == "/" %}
+  <meta property="og:type" content="website">
+{% elsif page.date %}
   <meta property="og:type" content="article">
   <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
 {% endif %}
@@ -108,7 +123,7 @@
   <link rel="next" href="{{ paginator.next_page_path | prepend: seo_url }}">
 {% endif %}
 
-{% if site.og_image %}
+{% if site.og_image and page.url != "/" %}
   <script type="application/ld+json">
     {
       "@context": "http://schema.org",
