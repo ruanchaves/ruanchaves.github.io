@@ -228,3 +228,29 @@ footer b { margin-right: auto }
   *, *::before, *::after { animation: none !important; transition: none !important }
   .motion { display: none }
 }
+
+/* Research and industrial maintenance */
+.practice{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:var(--gap);padding-bottom:var(--gap);border-bottom:1px solid var(--rule)}
+.practice h3{font-size:clamp(27px,2.4vw,38px)}
+.practice .mono{color:#6d473c}
+@media(max-width:800px){.practice{grid-template-columns:1fr}}
+#research{border-top:1px solid var(--ink)}
+#research h2{max-width:22ch;text-wrap:balance}
+.studies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:50px}
+.studies article{padding-top:30px;border-top:1px solid var(--rule)}
+.studies p,.ledger p{margin:20px 0;max-width:57ch}
+.studies .mono{color:#6d473c}
+.ledger p{max-width:80ch}
+.ledger{border-bottom:1px solid var(--rule)}
+.ledger summary{font-size:18px}
+.impact{margin-bottom:0}
+.impact>div{padding:22px;background:#edeae0}
+.alarm p{margin-top:20px}
+.alarm strong{font-size:clamp(20px,2.3vw,34px);letter-spacing:-.04em}
+.alarm b{color:#ab3112;font-size:22px}
+.alarm hr{width:100%;border:0;border-top:1px solid #888;margin:20px 0}
+.alarm figcaption{margin-top:10px}
+@media(max-width:800px){.studies{grid-template-columns:1fr;gap:24px}}
+@media(max-width:660px){nav a[href="#writing"]{display:none}}
+@media(max-width:460px){nav a[href="#work"]{display:none}nav{gap:10px}}
+@media(max-width:360px){nav .name svg{display:none}nav{font-size:12px}}

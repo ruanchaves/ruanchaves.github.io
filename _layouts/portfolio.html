@@ -16,7 +16,7 @@
 <header>
   <nav class="wrap" aria-label="Main">
     <a class="name" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="m0 9 16-8 16 8-16 8zM0 14l16 8 16-8v5l-16 8-16-8z"/><path d="m0 23 16 8 16-8" stroke="currentColor" stroke-width="2" fill="none"/></svg>Ruan Chaves</a>
-    <a href="#work">Work</a><a href="#projects">Projects</a><a href="#writing">Writing</a>
+    <a href="#work">Work</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#writing">Writing</a>
     <a href="#contact" class="talk">Let’s talk <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
@@ -25,7 +25,7 @@
     <div class="pitch">
       <div class="mono eyebrow">{{ page.title | escape }}</div>
       <h1 id="intro">I build AI<br>products<br><em>end to end.</em></h1>
-      <p>I’m Ruan (pronounced like <span lang="es">Juan</span> in Spanish), a senior software engineer with an AI-focused MSc. I specialize in GenAI and work across the stack, from building React interfaces to evaluating and deploying LLMs.</p>
+      <p>I’m Ruan (pronounced like <span lang="es">Juan</span> in Spanish), a senior software engineer with an AI-focused MSc. I started out in NLP research and have since built full-stack GenAI applications for teams in Brazil, the US, Canada and Europe.</p>
       <div class="buttons">
         <a class="btn solid" href="#work">See my work <span aria-hidden="true">↓</span></a>
         <a class="btn" href="{{ resume }}">Résumé <span class="mono">PDF ↗</span></a>
@@ -37,7 +37,7 @@
     <div class="wrap">
       <a href="#xseed"><span class="mono">Xseed Solutions ↘</span><strong>3</strong> AI pilots delivered</a>
       <a href="#c6"><span class="mono">C6 Bank ↘</span><strong>⅙</strong> the acquisition cost</a>
-      <a href="#qive"><span class="mono">Qive ↘</span><strong>99%+</strong> less indexing time</a>
+      <a href="#research"><span class="mono">Research ↘</span><strong>178</strong> citations · Dec 2026</a>
     </div>
   </div>
 
@@ -48,8 +48,8 @@
         <div class="mono">Xseed Solutions &nbsp; / &nbsp; US &amp; Canada</div>
         <h3>From document scans to reviewer feedback</h3>
         <p>Reviewers used to send corrections to developers. I built three React interfaces where they could check extracted data and submit fixes themselves. My backend turned <b>40+ corrections</b> into prompt updates.</p>
-        <p>I owned the full stack across all three pilots. That included the TypeScript frontends, AI APIs, evaluation benchmarks and deployment on Azure virtual machines.</p>
-        <details><summary>How I evaluated the system</summary><p>I benchmarked document extraction field by field. The planned OCR approach fell short, so I steered the pilot toward Azure AI Foundry alternatives that reached at least 90% field-level accuracy. I trained two engineers to continue deployment and development in restricted client environments.</p></details>
+        <p>I led all three pilots, from the React and TypeScript interfaces to the APIs and Azure deployments. I trained two engineers to run and extend the software independently.</p>
+        <details><summary>How I evaluated the system</summary><p>I benchmarked document extraction field by field. The planned OCR approach fell short, so I steered the pilot toward Azure AI Foundry alternatives that reached at least 90% field-level accuracy.</p></details>
       </div>
       <figure class="demo review">
         <div class="mono">Document review &nbsp; / &nbsp; Sample data</div>
@@ -67,7 +67,7 @@
       <div class="story">
         <div class="mono">C6 Bank &nbsp; / &nbsp; Banking</div>
         <h3>Card upgrades at one-sixth the cost</h3>
-        <p>Could an AI agent sell card upgrades as effectively as a person? I used bank data to identify promising leads and built the agent that handled the sales conversation.</p>
+        <p>I joined C6 Bank as a data scientist. Seven months later, the bank promoted me to Senior Software Engineer. I built a WhatsApp agent for credit card upgrades and the Go services that connected it to the bank.</p>
         <p>In a production pilot with <b>3,000+ users</b>, the agent matched human conversion rates while cutting acquisition cost to one-sixth of the human baseline.</p>
         <details><summary>How I built the agent</summary><p>I used BigQuery ML time-series models to select leads, then built the conversation flow with LangChain and LangGraph. I worked with sales and marketing on the flow and used conversation logs to refine the agent’s responses.</p></details>
       </div>
@@ -83,13 +83,30 @@
       </figure>
     </article>
 
+    <article class="case" id="vantora">
+      <div class="story">
+        <div class="mono">Vantora &nbsp; / &nbsp; Industrial maintenance</div>
+        <h3>How technicians improve an AI assistant</h3>
+        <p>I built the search system that finds repair instructions and the React interface where technicians correct diagnoses. Their corrections improve future repair guides. Their ratings become training examples for OpenSearch.</p>
+        <p>Sometimes the manual recommends a repair for an alarm nobody reported. I added checks to catch those cases.</p>
+        <details><summary>How I tested the changes</summary><p>The checks blocked all six irrelevant suggestions in our test set, with no regressions across 65 replayed diagnoses.</p></details>
+      </div>
+      <figure class="demo alarm">
+        <div class="mono">Applicability check &nbsp; / &nbsp; Sample data</div>
+        <p>Reported fault</p><strong>Low pressure</strong>
+        <p>Manual entry requires</p><strong>Overheating alarm</strong>
+        <hr><b>Suggestion withheld</b>
+        <figcaption>The reported fault does not establish that the alarm occurred.</figcaption>
+      </figure>
+    </article>
+
     <article class="case" id="qive">
       <div class="story">
         <div class="mono">Qive &nbsp; / &nbsp; Invoice software</div>
         <h3>From 12+ hours to minutes</h3>
-        <p>Finding duplicate products across invoices meant indexing a huge catalog. I analyzed invoice data in BigQuery and found a way to group products so the system could search a smaller set of candidates.</p>
-        <p>Partitioning the search brought indexing time down to a few minutes while maintaining <b>90%+ retrieval recall</b> in the proof of concept.</p>
-        <details><summary>How I checked the trade-off</summary><p>I worked with the CTO to turn the product requirements into evaluation benchmarks. We measured how often the Weaviate search still returned relevant matches after partitioning, alongside the time needed to build the index.</p></details>
+        <p>I worked with the founders to help match invoice items to catalog products. Instead of searching the entire catalog, we could narrow the search to one product category.</p>
+        <p>Partitioning the search brought indexing time down to a few minutes while maintaining <b>90%+ retrieval recall</b> in the proof of concept.</p><p>I interviewed 10+ engineering candidates and mentored the engineer who took the prototype into production.</p>
+        <details><summary>How I checked the trade-off</summary><p>I worked with the CTO to turn the product requirements into evaluation benchmarks. I cut the shortlist from 100 candidates to 20 while keeping recall above 90%.</p></details>
       </div>
       <figure class="demo partitions">
         <div class="mono">Search scope &nbsp; / &nbsp; Illustration</div>
@@ -103,14 +120,52 @@
     </article>
   </section>
 
+  <section id="research" class="wrap block">
+    <h2><span class="mono">02 / Research</span>Research in search and language models</h2>
+    <div class="studies">
+      <article>
+        <div class="mono">Legal search &nbsp; / &nbsp; COLIEE 2021</div>
+        <h3>A simple search engine placed second.</h3>
+        <p>Our team entered a legal case retrieval competition with BM25, a classic keyword ranking algorithm. It placed second. I co-authored the paper reporting the result. An independent team later cited it when choosing a baseline for <a href="https://aclanthology.org/2023.acl-long.777.pdf#page=4">U-CREAT at ACL 2023</a>.</p>
+        <a href="https://arxiv.org/abs/2105.05686">Read the BM25 preprint ↗</a>
+        <p class="mono">96 citations · Google Scholar · Dec 2026</p>
+      </article>
+      <article>
+        <div class="mono">Legal reasoning &nbsp; / &nbsp; COLIEE 2021</div>
+        <h3>Our team took the top three spots.</h3>
+        <p>In a separate task, we tested whether an earlier ruling supported a legal claim. Our NeuralMind team took the top three places without fine-tuning on legal examples. Our best run led the next team by 6.38 F1 points.</p>
+        <a href="https://doi.org/10.1145/3462757.3466103">Read the ICAIL paper ↗</a>
+        <p class="mono">24 citations · Google Scholar · Dec 2026</p>
+      </article>
+    </div>
+    <details class="ledger"><summary>Four first-place team finishes across three NLP competitions</summary>
+      <p><b>2019 · ASSIN 2</b> &nbsp; I was first author on the <a href="https://ceur-ws.org/Vol-2583/3_DLB.pdf">Deep Learning Brasil paper</a>. Our system led the Portuguese textual entailment task with 88.3 macro-F1.</p>
+      <p><b>2021 · COLIEE</b> &nbsp; Our <a href="https://link.springer.com/content/pdf/10.1007/s12626-022-00105-z.pdf#page=8">legal entailment result</a> led 17 runs from seven teams. The retrieval result was a separate second place.</p>
+      <p><b>2022 · ABSAPT</b> &nbsp; Deep Learning Brasil <a href="https://ceur-ws.org/Vol-3202/absapt-paper1.pdf#page=8">won both tasks</a>. We identified which product features reviewers mentioned and how they felt about each one.</p>
+    </details>
+    <div class="practice">
+      <div>
+        <div class="mono">Open source &nbsp; / &nbsp; 2019</div>
+        <h3>The score changed. The model stayed the same.</h3>
+        <p>I found a bug in a Portuguese benchmark. The evaluation script handled words differently from the training code. Fixing it moved one model’s correlation score from <b>0.52 to 0.59</b>. I documented the fix in a <a href="https://doi.org/10.1007/978-3-030-41505-1_23">PROPOR 2020 paper</a>.</p>
+      </div>
+      <div>
+        <div class="mono">Argilla &nbsp; / &nbsp; Machine learning</div>
+        <h3>More training data from the same labeling rules</h3>
+        <p>Argilla’s rules could label only 32% of the examples. I used sentence embeddings to find similar examples and combined the rules with Snorkel. Coverage rose to <b>79%</b>, and the model trained on those labels reached <b>86% accuracy</b>.</p>
+      </div>
+    </div>
+    <div class="reading impact"><p>I studied at the University of the Basque Country and the University of Malta on an Erasmus Mundus scholarship. My <a href="https://www.um.edu.mt/library/oar/handle/123456789/120557">thesis</a> tested whether Portuguese-only models had an advantage over multilingual ones. On our benchmark, I found no statistically significant difference.</p><div><a href="{{ contact.scholar | escape }}">178 citations on Google Scholar ↗</a><br><span class="mono">Profile total · December 2026</span></div></div>
+  </section>
+
   <section id="projects" class="dark block">
     <div class="wrap">
-      <h2><span class="mono">02 / Projects</span>Open source</h2>
+      <h2><span class="mono">03 / Projects</span>Open source</h2>
       <div class="projects">
         <article>
           <div class="mono">01 &nbsp; / &nbsp; Word segmentation</div>
           <h3>Hashformers</h3>
-          <p>Where does one word end and the next begin? I built a Transformer library to split hashtags into words across languages.</p>
+          <p>Where does one word end and the next begin? I built a Transformer library to split hashtags into words across languages. <a href="https://aclanthology.org/2022.lrec-1.782.pdf#page=4">HashSet researchers</a> tested it at LREC 2022. A <a href="https://link.springer.com/article/10.1007/s13222-023-00438-1">German research team</a> used it to study abusive language.</p>
           <div class="example">
             <span class="mono">Example splits</span>
             <p id="hashtag">#naturallanguageprocessing</p>
@@ -122,7 +177,7 @@
         <article>
           <div class="mono">02 &nbsp; / &nbsp; Language model evaluation</div>
           <h3>Napolab</h3>
-          <p>How well do language models understand Portuguese? I released seven public datasets to help researchers compare their answers.</p>
+          <p>How well do language models understand Portuguese? I released seven evaluation datasets. Researchers used my <a href="https://huggingface.co/datasets/ruanchaves/faquad-nli">FaQuAD-NLI adaptation</a> to test <a href="https://www.sciencedirect.com/science/article/pii/S2666827024000343">TeenyTinyLlama</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12664968/">Tucano</a>.</p>
           <div class="example">
             <span class="mono">Illustrative question · Portuguese</span>
             <p lang="pt-BR">“O voo foi adiado.”<br>“O voo foi cancelado.”</p>
@@ -135,7 +190,7 @@
   </section>
 
   <section id="writing" class="wrap block">
-    <h2><span class="mono">03 / Writing</span>Research &amp; writing</h2>
+    <h2><span class="mono">04 / Writing</span>Research &amp; writing</h2>
     <div class="reading">
       <p>When a model’s score goes up, did the model improve or did the test change? I write about how to tell the difference.</p>
       <div><a href="{{ '/blog/' | relative_url }}">All posts ↗</a> <a href="{{ contact.scholar | escape }}">Google Scholar ↗</a></div>
@@ -148,7 +203,7 @@
   <section id="contact">
     <div class="wrap contact">
       <div>
-        <div class="mono">04 / Contact &nbsp; · &nbsp; Brazil / US Eastern hours</div>
+        <div class="mono">05 / Contact &nbsp; · &nbsp; Brazil / US Eastern hours</div>
         <h2>Let’s talk.</h2>
         <p>Hiring a senior software engineer for your AI/ML team? Tell me what you’re building and where you need help. Let’s set up a 20-minute introduction.</p>
         <div class="buttons">
